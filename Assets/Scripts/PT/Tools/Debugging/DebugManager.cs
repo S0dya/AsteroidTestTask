@@ -36,6 +36,12 @@ namespace PT.Tools.Debugging
         Ads = 1 << 17,
         Audio = 1 << 18,
         Vibration = 1 << 19,
+
+        Bootstrap = 1 << 20,
+        Asteroids = 1 << 21,
+        Bullets = 1 << 22,
+        Player = 1 << 23,
+        Level = 1 << 24,
     
         All = ~0
     }

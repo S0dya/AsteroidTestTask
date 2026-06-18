@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace PT.Base.Configs
 {
-    [CreateAssetMenu(menuName = "Configs/GameConfig", fileName = "GameConfig")]
     public class BaseGameConfig : ScriptableObject
     {
         [SerializeField] private PlatformTypeEnum platformType;

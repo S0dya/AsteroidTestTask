@@ -122,5 +122,15 @@ namespace PT.Tools.Helper
     
         #endregion
         #endregion
+
+        #region Formating
+        
+        public static string DictToString<TKey, TValue>(Dictionary<TKey, TValue> dict)
+        {
+            if (dict == null || dict.Count == 0) return "{}";
+            return "{ " + string.Join(", ", dict.Select(kvp => $"{kvp.Key}:{kvp.Value}")) + " }";
+        }
+
+        #endregion
     }
 }

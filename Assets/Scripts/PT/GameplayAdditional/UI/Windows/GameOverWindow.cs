@@ -13,15 +13,6 @@ namespace PT.GameplayAdditional.UI.Windows
         [SerializeField] private Button restartButton;
         [SerializeField] private Button menuButton;
         
-        private WindowsManager _windowsManager;
-        private SaveManager _saveManager;
-        
-        public void Init(WindowsManager windowsManager, SaveManager saveManager)
-        {
-            _windowsManager = windowsManager;
-            _saveManager = saveManager;
-        }
-
         private void Awake()
         {
             restartButton.onClick.AddListener(OnRestart);
@@ -30,15 +21,11 @@ namespace PT.GameplayAdditional.UI.Windows
         
         private void OnRestart()
         {
-            SceneManager.UnloadSceneAsync((int)SceneNameEnum.Game);
-            SceneManager.LoadSceneAsync((int)SceneNameEnum.Game, LoadSceneMode.Additive);
+            SceneManager.LoadSceneAsync((int)SceneNameEnum.Game);
         }
         private void OnMenu()
         {
-            _saveManager.Save();
-            
-            SceneManager.UnloadSceneAsync((int)SceneNameEnum.Game);
-            SceneManager.LoadSceneAsync((int)SceneNameEnum.Menu, LoadSceneMode.Additive);
+            SceneManager.LoadSceneAsync((int)SceneNameEnum.Menu);
         }
     }
 }

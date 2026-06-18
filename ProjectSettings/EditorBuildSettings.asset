@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Game/General/Scenes/PersistentScene.unity
+    path: Assets/Game/General/Scenes/BootstrapScene.unity
     guid: a8443d183df4a1e4d986b7e6860503a7
   - enabled: 1
     path: Assets/Game/General/Scenes/MenuScene.unity
@@ -15,5 +15,5 @@ EditorBuildSettings:
     path: Assets/Game/General/Scenes/GameScene.unity
     guid: 8fa22983f58534246a4bac3c441a08dd
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: a832feabc0270eb49887489642335235, type: 3}
   m_UseUCBPForAssetBundles: 0

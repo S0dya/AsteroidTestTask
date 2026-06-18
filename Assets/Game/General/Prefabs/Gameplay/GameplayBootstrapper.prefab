@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6343880083634090114
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6537077747231469445}
+  - component: {fileID: 1703268483410784447}
+  m_Layer: 0
+  m_Name: GameplayBootstrapper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6537077747231469445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6343880083634090114}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1703268483410784447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6343880083634090114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82145e1ab3354213bebfd91fe1cdaedf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asteroid.Core.Bootstrap.GameplayBootstrapper
+  windowsManager: {fileID: 0}
+  gameConfig: {fileID: 11400000, guid: 8f415aa2abe4a5b45b1880075c34d421, type: 2}
+  asteroidsConfig: {fileID: 11400000, guid: 45c3d57ae77736145ad70c3102c6dbea, type: 2}
+  bulletsConfig: {fileID: 11400000, guid: 5323bcc4156de844d9a455fced84a917, type: 2}
+  shipsConfig: {fileID: 11400000, guid: b709de46c81d3a440b57ccabf57d3659, type: 2}
+  levelBackgroundsConfig: {fileID: 11400000, guid: 346204455f4a64646bb8f2e5eca0b053, type: 2}
+  asteroidsManagerPrefab: {fileID: 707766234903190581, guid: fd33dca6f6d2d7b4fa616e2325c4cc17, type: 3}
+  bulletsManagerPrefab: {fileID: 9072063348282142835, guid: 585c71a765a34cb42aa0d4f1d88b5f15, type: 3}
+  playerControllerPrefab: {fileID: 5227465620425297451, guid: 01453e0849cec514fa9f6cfc0ce2b61c, type: 3}
+  levelManagerPrefab: {fileID: 3624846362696138474, guid: e0892c9d1c48d424e93cf2a56f8ecc99, type: 3}
+  playerProgressViewPrefab: {fileID: 8889890816743704213, guid: fde309209b79a2448919c438bc9a4394, type: 3}
+  gameplayRoot: {fileID: 6537077747231469445}

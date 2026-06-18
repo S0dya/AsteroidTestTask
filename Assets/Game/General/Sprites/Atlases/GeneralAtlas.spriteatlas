@@ -39,7 +39,6 @@ SpriteAtlas:
     - {fileID: 2800000, guid: c9fcfd6e4058dca4abbba9dbcf828e78, type: 3}
     - {fileID: 2800000, guid: f4ff7bba04b844a4cb1ff3e69e5e0d64, type: 3}
     - {fileID: 2800000, guid: f3ff67a2bc6d74b41bc09c30bcd1f23f, type: 3}
-    - {fileID: 2800000, guid: 63559eeb26cf4d848867b7878b0827e7, type: 3}
     - {fileID: 2800000, guid: 45829b6b1623ed34eb9be120e141cad5, type: 3}
     - {fileID: 2800000, guid: aae6d4ad3db12b548bb36f08cfd25250, type: 3}
     - {fileID: 2800000, guid: b1b918c4cc1e6f949ab53e4e75ddc741, type: 3}
@@ -56,7 +55,6 @@ SpriteAtlas:
     - {fileID: 2800000, guid: 9afe13bbc7bd5ed4cb7aa738df49e066, type: 3}
     - {fileID: 2800000, guid: 32d7248569eb80b40b2eea1b9b68272f, type: 3}
     - {fileID: 2800000, guid: 9c9f5dd8c6a72bd4c968fe8c110a42f2, type: 3}
-    - {fileID: 2800000, guid: 313dedfbe7ee73b4a97a0f1d58ffbfee, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
@@ -80,8 +78,6 @@ SpriteAtlas:
     - f4ff7bba04b844a4cb1ff3e69e5e0d64: 21300000
     - 45829b6b1623ed34eb9be120e141cad5: 21300000
     - 9afe13bbc7bd5ed4cb7aa738df49e066: 21300000
-    - 63559eeb26cf4d848867b7878b0827e7: 21300000
-    - 313dedfbe7ee73b4a97a0f1d58ffbfee: 8051088802450688830
     - aae6d4ad3db12b548bb36f08cfd25250: 3194735948942077697
     - dd97aeadd8f031b45a6fa3a06b83e593: 21300000
     - c9fcfd6e4058dca4abbba9dbcf828e78: -8795921124255478322
@@ -107,8 +103,6 @@ SpriteAtlas:
   - {fileID: 21300000, guid: f4ff7bba04b844a4cb1ff3e69e5e0d64, type: 3}
   - {fileID: 21300000, guid: 45829b6b1623ed34eb9be120e141cad5, type: 3}
   - {fileID: 21300000, guid: 9afe13bbc7bd5ed4cb7aa738df49e066, type: 3}
-  - {fileID: 21300000, guid: 63559eeb26cf4d848867b7878b0827e7, type: 3}
-  - {fileID: 8051088802450688830, guid: 313dedfbe7ee73b4a97a0f1d58ffbfee, type: 3}
   - {fileID: 3194735948942077697, guid: aae6d4ad3db12b548bb36f08cfd25250, type: 3}
   - {fileID: 21300000, guid: dd97aeadd8f031b45a6fa3a06b83e593, type: 3}
   - {fileID: -8795921124255478322, guid: c9fcfd6e4058dca4abbba9dbcf828e78, type: 3}
@@ -133,8 +127,6 @@ SpriteAtlas:
   - icon_checkmark
   - light
   - Vibration_Off
-  - Leaderboards
-  - tape_red_0
   - locked_icon_0
   - GoldCoins
   - icn_star_en_0

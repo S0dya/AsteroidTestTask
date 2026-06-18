@@ -1,5 +1,6 @@
 using System;
 using DG.Tweening;
+using PT.Tools.Helper;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -238,7 +239,7 @@ namespace PT.GameplayAdditional.UI.Buttons
 
             touchable = appear;
 
-            gameObject.SetActive(appear);
+            gameObject.gameObject.SetActive(appear);
             SetEffect(needEffect && appear);
 
             if (canvasGroup)
@@ -249,13 +250,13 @@ namespace PT.GameplayAdditional.UI.Buttons
                     .SetEase(Ease.InSine)
                     .SetLink(gameObject);
 
-                if (!appear) _appearTween.OnComplete(() => gameObject.SetActive(false));
+                if (!appear) _appearTween.OnComplete(() => gameObject.gameObject.SetActive(false));
 
                 _resetAction = () =>
                 {
                     _appearTween?.Kill();
 
-                    if (!appear) gameObject.SetActive(false);
+                    if (!appear) gameObject.gameObject.SetActive(false);
                     if (canvasGroup) canvasGroup.alpha = alpha;
                 };
             }
