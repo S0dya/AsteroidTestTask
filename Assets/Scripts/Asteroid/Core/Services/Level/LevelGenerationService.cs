@@ -10,7 +10,7 @@ namespace Asteroid.Core.Services.Level
             levelData.AsteroidsSpeed = levelInfo.AsteroidsSpeed;
             levelData.AsteroidsSpawnDelay = levelInfo.AsteroidsSpawnDelay;
             levelData.IsGenerated = true;
-            
+
             levelData.BackgroundIndex = levelInfo.BackgroundIndex;
         }
     }

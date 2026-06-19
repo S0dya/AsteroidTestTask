@@ -19,21 +19,21 @@ namespace Asteroid.Core.Bootstrap
         private void Start()
         {
             DebugManager.Log(DebugCategory.Bootstrap, "game bootstrapper start");
-            
+
             ISaveService saveService = new JsonSaveService();
             var saveManager = new SaveManager();
-            saveManager.Init(saveService, levelsConfig);            
-            
+            saveManager.Init(saveService, levelsConfig);
+
             var levelService = new LevelService();
             levelService.Init(saveManager, levelsConfig);
-            
+
             GameContext.RuntimeData = new RuntimeData();
             GameContext.SaveManager = saveManager;
             GameContext.LevelService = levelService;
-            
+
             DebugManager.Log(DebugCategory.Bootstrap, "loading menu scene");
             SceneManager.LoadSceneAsync((int)SceneNameEnum.Menu);
-            
+
             DontDestroyOnLoad(gameObject);
         }
     }

@@ -6,14 +6,13 @@ using PT.Tools.Save;
 
 namespace Asteroid.Core.Services.Level
 {
-    public class LevelService
+    public class LevelService : ILevelService
     {
-        private SaveManager _saveManager;
+        private readonly LevelGenerationService _levelGenerationService = new();
         private LevelsConfig _levelsConfig;
+        private ISaveManager _saveManager;
 
-        private LevelGenerationService _levelGenerationService = new();
-
-        public void Init(SaveManager saveManager, LevelsConfig levelsConfig)
+        public void Init(ISaveManager saveManager, LevelsConfig levelsConfig)
         {
             _saveManager = saveManager;
             _levelsConfig = levelsConfig;
@@ -71,6 +70,9 @@ namespace Asteroid.Core.Services.Level
             _saveManager.Save();
         }
 
-        private LevelData GetLevelData(int levelIndex) => GameContext.SaveData.LevelDataList[levelIndex];
+        private LevelData GetLevelData(int levelIndex)
+        {
+            return GameContext.SaveData.LevelDataList[levelIndex];
+        }
     }
 }

@@ -6,16 +6,22 @@ using PT.Tools.Debugging;
 using PT.Tools.Helper;
 using PT.Tools.Windows;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace Asteroid.Menu.Map
 {
     public class MapController : MonoBehaviour
     {
         [SerializeField] private MapLevelView[] levelViews;
+        private LevelsConfig _levelsConfig;
 
         private WindowsManager _windowsManager;
-        private LevelsConfig _levelsConfig;
+
+        private void OnDestroy()
+        {
+            for (var i = 0; i < levelViews.Length; i++)
+                if (i < _levelsConfig.LevelInfos.Length)
+                    levelViews[i].OnPressed -= OnLevelPressed;
+        }
 
         public void Init(WindowsManager windowsManager, LevelsConfig levelsConfig)
         {
@@ -30,7 +36,7 @@ namespace Asteroid.Menu.Map
         {
             DebugManager.Log(DebugCategory.Level, "InitMapViews start");
 
-            for (int i = 0; i < levelViews.Length; i++)
+            for (var i = 0; i < levelViews.Length; i++)
             {
                 DebugManager.Log(DebugCategory.Level, $"view {i}");
 
@@ -63,17 +69,6 @@ namespace Asteroid.Menu.Map
         {
             DebugManager.Log(DebugCategory.Level, $"level selected: {levelView.LevelIndex}");
             _windowsManager.Open<LevelStartWindow>(levelView.LevelData).Forget();
-        }
-
-        private void OnDestroy()
-        {
-            for (int i = 0; i < levelViews.Length; i++)
-            {
-                if (i < _levelsConfig.LevelInfos.Length)
-                {
-                    levelViews[i].OnPressed -= OnLevelPressed;
-                }
-            }
         }
     }
 }

@@ -18,25 +18,32 @@ namespace Asteroid.Gameplay.Asteroids
     {
         [SerializeField] private AsteroidsSpawner asteroidsSpawner;
         [SerializeField] private Transform asteroidsSpawnerParent;
-        [Space]
-        [SerializeField] private Transform spawnPointLeft;
+
+        [Space] [SerializeField] private Transform spawnPointLeft;
+
         [SerializeField] private Transform spawnPointRight;
-        [Space]
-        [SerializeField] private TargetTrigger returnToPoolTrigger;
 
-        public event Action<AsteroidData> OnAsteroidDestroyed;
-        
+        [Space] [SerializeField] private TargetTrigger returnToPoolTrigger;
+
+        private readonly Dictionary<AsteroidType, AsteroidsSpawner> _currentSpawners = new();
+
         private GameConfig _gameConfig;
-        private LevelData _levelData;
-
-        private Dictionary<AsteroidType, AsteroidsSpawner> _currentSpawners = new();
-        private CancellationTokenSource _spawningCancellationTokenSource;
         private bool _isSpawning;
+        private LevelData _levelData;
+        private CancellationTokenSource _spawningCancellationTokenSource;
 
         private void Awake()
         {
             returnToPoolTrigger.OnTriggered += ReturnToPool;
         }
+
+        private void OnDestroy()
+        {
+            StopSpawning();
+            returnToPoolTrigger.OnTriggered -= ReturnToPool;
+        }
+
+        public event Action<AsteroidData> OnAsteroidDestroyed;
 
         public void Init(GameConfig gameConfig, AsteroidData[] asteroidsDatas)
         {
@@ -49,9 +56,9 @@ namespace Asteroid.Gameplay.Asteroids
         {
             _levelData = levelData;
             StopSpawning();
-            
+
             _isSpawning = true;
-            
+
             _spawningCancellationTokenSource = new CancellationTokenSource();
             DebugManager.Log(DebugCategory.Asteroids, $"start spawning, delay: {levelData.AsteroidsSpawnDelay}s");
             SpawnAsteroidsAsync(_spawningCancellationTokenSource.Token).Forget();
@@ -66,6 +73,7 @@ namespace Asteroid.Gameplay.Asteroids
                 _spawningCancellationTokenSource.Dispose();
                 _spawningCancellationTokenSource = null;
             }
+
             DebugManager.Log(DebugCategory.Asteroids, "stop spawning");
         }
 
@@ -75,19 +83,21 @@ namespace Asteroid.Gameplay.Asteroids
             {
                 var spawner = Instantiate(asteroidsSpawner, asteroidsSpawnerParent);
 
-                spawner.Init(asteroidData, _gameConfig.AsteroidsPoolAmount, spawnPointLeft.position, spawnPointRight.position);
+                spawner.Init(asteroidData, _gameConfig.AsteroidsPoolAmount, spawnPointLeft.position,
+                    spawnPointRight.position);
 
                 spawner.OnAsteroidDestroyed += HandleAsteroidDestroyed;
 
                 _currentSpawners.Add(asteroidData.AsteroidType, spawner);
             }
+
             DebugManager.Log(DebugCategory.Asteroids, $"created {_currentSpawners.Count} spawners");
         }
 
         private async UniTaskVoid SpawnAsteroidsAsync(CancellationToken cancellationToken)
         {
             var spawners = _currentSpawners.Values.ToList();
-            
+
             while (_isSpawning && !cancellationToken.IsCancellationRequested)
             {
                 if (_currentSpawners.Count > 0)
@@ -98,7 +108,8 @@ namespace Asteroid.Gameplay.Asteroids
 
                 try
                 {
-                    await UniTask.Delay(TimeSpan.FromSeconds(_levelData.AsteroidsSpawnDelay), cancellationToken: cancellationToken);
+                    await UniTask.Delay(TimeSpan.FromSeconds(_levelData.AsteroidsSpawnDelay),
+                        cancellationToken: cancellationToken);
                 }
                 catch (OperationCanceledException)
                 {
@@ -106,24 +117,17 @@ namespace Asteroid.Gameplay.Asteroids
                 }
             }
         }
-        
+
         private void HandleAsteroidDestroyed(AsteroidData data)
         {
-            Debug.Log($"AsteroidsManager: HandleAsteroidDestroyed invoked, subscribers: {OnAsteroidDestroyed?.GetInvocationList().Length ?? 0}");
             OnAsteroidDestroyed?.Invoke(data);
         }
-        
+
         private void ReturnToPool(CollisionInfo info)
         {
             var poolReturnable = info.GameObject.GetComponent<IPoolReturnable>();
 
             poolReturnable.ReturnToPool();
-        }
-
-        private void OnDestroy()
-        {
-            StopSpawning();
-            returnToPoolTrigger.OnTriggered -= ReturnToPool;
         }
     }
 }

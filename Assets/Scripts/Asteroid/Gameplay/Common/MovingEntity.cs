@@ -4,8 +4,8 @@ namespace Asteroid.Gameplay.Common
 {
     public class MovingEntity : MonoBehaviour
     {
-        protected float Speed;
         protected Vector2 Direction;
+        protected float Speed;
 
         protected virtual void Update()
         {

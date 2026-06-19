@@ -12,18 +12,23 @@ namespace Asteroid.Gameplay.Bullets
     {
         [SerializeField] private BulletsSpawner bulletsSpawner;
         [SerializeField] private Transform bulletsSpawnerParent;
-        [Space]
-        [SerializeField] private TargetTrigger returnToPoolTrigger;
-        
-        private GameConfig _gameConfig;
+
+        [Space] [SerializeField] private TargetTrigger returnToPoolTrigger;
 
         private Dictionary<BulletType, BulletsSpawner> _currentSpawners;
+
+        private GameConfig _gameConfig;
 
         private void Awake()
         {
             returnToPoolTrigger.OnTriggered += ReturnToPool;
         }
-        
+
+        private void OnDestroy()
+        {
+            returnToPoolTrigger.OnTriggered -= ReturnToPool;
+        }
+
         public void Init(GameConfig gameConfig, BulletData[] bulletsData)
         {
             _gameConfig = gameConfig;
@@ -34,13 +39,13 @@ namespace Asteroid.Gameplay.Bullets
         private void CreateSpawners(BulletData[] bulletsData)
         {
             _currentSpawners = new Dictionary<BulletType, BulletsSpawner>();
-            
+
             foreach (var bulletData in bulletsData)
             {
                 var spawner = Instantiate(bulletsSpawner, bulletsSpawnerParent);
-                
+
                 spawner.Init(bulletData, _gameConfig.BulletsPoolAmount);
-                
+
                 _currentSpawners.Add(bulletData.BulletType, spawner);
             }
         }
@@ -55,20 +60,15 @@ namespace Asteroid.Gameplay.Bullets
 
             var bulletController = _currentSpawners[bulletType].SpawnBullet();
             bulletController.transform.position = position;
-            
+
             DebugManager.Log(DebugCategory.Bullets, $"shoot {bulletType}");
         }
 
         private void ReturnToPool(CollisionInfo info)
         {
             var poolReturnable = info.GameObject.GetComponent<IPoolReturnable>();
-            
-            poolReturnable.ReturnToPool();
-        }
 
-        private void OnDestroy()
-        {
-            returnToPoolTrigger.OnTriggered -= ReturnToPool;
+            poolReturnable.ReturnToPool();
         }
     }
 }

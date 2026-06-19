@@ -10,13 +10,13 @@ namespace Asteroid.Gameplay.Asteroids
     {
         [SerializeField] private AsteroidController asteroidPrefab;
         [SerializeField] private Transform parent;
-
-        public event Action<AsteroidData> OnAsteroidDestroyed;
+        private AsteroidData _asteroidData;
 
         private ObjectPool<AsteroidController> _asteroidsPool;
-        private AsteroidData _asteroidData;
         private Vector2 _spawnPointLeft;
         private Vector2 _spawnPointRight;
+
+        public event Action<AsteroidData> OnAsteroidDestroyed;
 
         public void Init(AsteroidData asteroidData, int amount, Vector2 spawnPointLeft, Vector2 spawnPointRight)
         {
@@ -35,13 +35,11 @@ namespace Asteroid.Gameplay.Asteroids
         private AsteroidController CreateAsteroid()
         {
             var asteroidController = Instantiate(asteroidPrefab, parent);
-            
+
             asteroidController.Init(ReturnAsteroid);
             asteroidController.OnDestroyedFromDamage += OnAsteroidDestroyed;
             asteroidController.SetData(_asteroidData);
-            
-            Debug.Log($"AsteroidsSpawner: Created asteroid, OnAsteroidDestroyed subscribers: {OnAsteroidDestroyed?.GetInvocationList().Length ?? 0}");
-            
+
             return asteroidController;
         }
 
@@ -68,10 +66,7 @@ namespace Asteroid.Gameplay.Asteroids
 
         private void ReturnAsteroid(AsteroidController asteroidController)
         {
-            if (asteroidController.gameObject.activeSelf)
-            {
-                _asteroidsPool.Release(asteroidController);
-            }
+            if (asteroidController.gameObject.activeSelf) _asteroidsPool.Release(asteroidController);
         }
     }
 }

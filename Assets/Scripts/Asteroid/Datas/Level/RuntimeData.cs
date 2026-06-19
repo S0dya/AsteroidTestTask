@@ -6,6 +6,6 @@ namespace Asteroid.Datas.Level
     public class RuntimeData
     {
         public int SelectedLevelIndex;
-        public int SelectedShipIndex = 0;
+        public int SelectedShipIndex;
     }
 }

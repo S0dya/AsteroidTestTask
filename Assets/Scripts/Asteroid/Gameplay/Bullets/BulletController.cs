@@ -13,26 +13,39 @@ namespace Asteroid.Gameplay.Bullets
         [SerializeField] private BulletView view;
         [SerializeField] private TargetTrigger damageableTargetTrigger;
         [SerializeField] private MovingEntity movingEntity;
+        private bool _isDestroyed;
 
         private Action<BulletController> _returnToPoolAction;
-        private bool _isDestroyed = false;
 
         private void OnEnable()
         {
             _isDestroyed = false;
         }
 
+        private void OnDestroy()
+        {
+            damageableTargetTrigger.OnTriggered -= OnTriggeredDamageableTarget;
+        }
+
+        public void ReturnToPool()
+        {
+            if (_isDestroyed) return;
+            _isDestroyed = true;
+
+            _returnToPoolAction?.Invoke(this);
+        }
+
         public void Init(Action<BulletController> returnToPoolAction)
         {
             _returnToPoolAction = returnToPoolAction;
-            
+
             damageableTargetTrigger.OnTriggered += OnTriggeredDamageableTarget;
         }
 
         public void SetData(BulletData bulletData)
         {
             view.SetData(bulletData);
-            
+
             movingEntity.Init(Vector2.up, bulletData.Speed);
         }
 
@@ -42,28 +55,15 @@ namespace Asteroid.Gameplay.Bullets
 
             if (damageable == null)
             {
-                DebugManager.Log(DebugCategory.Gameplay, $"no damageable assigned", LogType.Error);
+                DebugManager.Log(DebugCategory.Gameplay, "no damageable assigned", LogType.Error);
                 return;
             }
 
             damageable.TakeDamage(1);
 
             view.PlayHitEffect();
-            
+
             ReturnToPool();
-        }
-
-        public void ReturnToPool()
-        {
-            if (_isDestroyed) return;
-            _isDestroyed = true;
-            
-            _returnToPoolAction?.Invoke(this);
-        }
-
-        private void OnDestroy()
-        {
-            damageableTargetTrigger.OnTriggered -= OnTriggeredDamageableTarget;
         }
     }
 }

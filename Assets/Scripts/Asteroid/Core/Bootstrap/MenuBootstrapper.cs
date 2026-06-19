@@ -1,7 +1,6 @@
 using Asteroid.Configs;
 using Asteroid.Menu.Map;
 using Asteroid.Menu.Windows;
-using Cysharp.Threading.Tasks;
 using PT.Tools.Debugging;
 using PT.Tools.Windows;
 using UnityEngine;
@@ -18,7 +17,7 @@ namespace Asteroid.Core.Bootstrap
         private void Start()
         {
             DebugManager.Log(DebugCategory.Bootstrap, "menu bootstrapper awake");
-            
+
             mapController.Init(windowsManager, levelsConfig);
             levelStartWindow.Init(windowsManager);
         }

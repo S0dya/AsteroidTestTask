@@ -1,6 +1,4 @@
 using Asteroid.Core.Context;
-using Asteroid.Core.Services.Level;
-using Asteroid.Datas;
 using Asteroid.Datas.Level;
 using Cysharp.Threading.Tasks;
 using PT.Tools.Loading;
@@ -18,21 +16,18 @@ namespace Asteroid.Menu.Windows
         [SerializeField] private TextMeshProUGUI asteroidsSpeedText;
         [SerializeField] private TextMeshProUGUI asteroidsSpawnDelayText;
         [SerializeField] private Button playButton;
-        [Space]
-        [SerializeField] private Button[] closeButtons;
+
+        [Space] [SerializeField] private Button[] closeButtons;
+
+        private int _levelIndex;
 
         private WindowsManager _windowsManager;
-        
-        private int _levelIndex;
 
         private void Awake()
         {
             playButton.onClick.AddListener(OnPlayButtonPressed);
-            
-            foreach (var button in closeButtons)
-            {
-                button.onClick.AddListener(OnCloseButtonPressed);
-            }
+
+            foreach (var button in closeButtons) button.onClick.AddListener(OnCloseButtonPressed);
         }
 
         public void Init(WindowsManager windowsManager)

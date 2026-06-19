@@ -584,6 +584,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2109834577}
     m_Modifications:
+    - target: {fileID: 4279165648067897791, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4279165648067897791, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4279165648067897791, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4279165648067897791, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5182563146317581336, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
       propertyPath: m_Name
       value: GamePause
@@ -668,6 +684,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7934299892257737498, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7934299892257737498, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7934299892257737498, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7934299892257737498, guid: 6a357e5d76629dc45a69869eaadbe91b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -699,6 +731,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1802085800}
   - component: {fileID: 1802085801}
+  - component: {fileID: 1802085802}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -772,6 +805,23 @@ Camera:
   m_OcclusionCulling: 0
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1802085802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802085799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3b0c4e6e5f24b8a81e9be387eb5702c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PT.Tools.Camera.CamerasFOVChanger
+  cameras:
+  - {fileID: 1802085801}
+  levelWidth: 10
+  levelHeight: 16
+  changeRuntime: 1
 --- !u!1 &1803183642
 GameObject:
   m_ObjectHideFlags: 0
@@ -908,6 +958,22 @@ PrefabInstance:
     - target: {fileID: 4308420500677938904, guid: 140634cf829631d49918a58182f67f57, type: 3}
       propertyPath: m_Name
       value: GameOverView
+      objectReference: {fileID: 0}
+    - target: {fileID: 8234185417655553106, guid: 140634cf829631d49918a58182f67f57, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8234185417655553106, guid: 140634cf829631d49918a58182f67f57, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8234185417655553106, guid: 140634cf829631d49918a58182f67f57, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8234185417655553106, guid: 140634cf829631d49918a58182f67f57, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

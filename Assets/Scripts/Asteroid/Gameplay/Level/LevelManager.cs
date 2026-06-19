@@ -1,5 +1,4 @@
 using Asteroid.Configs;
-using Asteroid.Datas;
 using Asteroid.Datas.Level;
 using UnityEngine;
 

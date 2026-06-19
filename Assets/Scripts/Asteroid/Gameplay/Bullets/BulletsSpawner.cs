@@ -9,9 +9,9 @@ namespace Asteroid.Gameplay.Bullets
     {
         [SerializeField] private BulletController bulletPrefab;
         [SerializeField] private Transform parent;
+        private BulletData _bulletData;
 
         private ObjectPool<BulletController> _bulletsPool;
-        private BulletData _bulletData;
 
         public void Init(BulletData bulletData, int amount)
         {
@@ -27,10 +27,10 @@ namespace Asteroid.Gameplay.Bullets
         private BulletController CreateBullet()
         {
             var bulletController = Instantiate(bulletPrefab, parent);
-            
+
             bulletController.Init(ReturnBullet);
             bulletController.SetData(_bulletData);
-            
+
             return bulletController;
         }
 
@@ -51,10 +51,7 @@ namespace Asteroid.Gameplay.Bullets
 
         private void ReturnBullet(BulletController bulletController)
         {
-            if (bulletController.gameObject.activeSelf)
-            {
-                _bulletsPool.Release(bulletController);
-            }
+            if (bulletController.gameObject.activeSelf) _bulletsPool.Release(bulletController);
         }
     }
 }

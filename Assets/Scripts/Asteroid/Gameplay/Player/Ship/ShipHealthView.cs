@@ -28,7 +28,7 @@ namespace Asteroid.Gameplay.Player.Ship
 
             _hearts = new GameObject[amount];
 
-            for (int i = 0; i < amount; i++)
+            for (var i = 0; i < amount; i++)
             {
                 var heart = Instantiate(heartPrefab, heartsParent);
                 heart.SetActive(true);
@@ -40,10 +40,7 @@ namespace Asteroid.Gameplay.Player.Ship
 
         private void UpdateHearts(int amount)
         {
-            for (int i = 0; i < _hearts.Length; i++)
-            {
-                _hearts[i].SetActive(i < amount);
-            }
+            for (var i = 0; i < _hearts.Length; i++) _hearts[i].SetActive(i < amount);
         }
 
         private void ClearHearts()
@@ -51,12 +48,8 @@ namespace Asteroid.Gameplay.Player.Ship
             if (_hearts == null) return;
 
             foreach (var heart in _hearts)
-            {
                 if (heart != null)
-                {
                     Destroy(heart);
-                }
-            }
 
             _hearts = null;
         }

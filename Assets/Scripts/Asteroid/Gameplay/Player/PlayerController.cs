@@ -14,9 +14,16 @@ namespace Asteroid.Gameplay.Player
         [SerializeField] private ShipController shipPrefab;
         [SerializeField] private InputManager inputManager;
 
-        public event Action OnHealthBelowMinimum;
-
         private ShipController _shipController;
+
+        private void OnDestroy()
+        {
+            StopInput();
+
+            _shipController.OnHealthBelowMinimum -= () => OnHealthBelowMinimum?.Invoke();
+        }
+
+        public event Action OnHealthBelowMinimum;
 
         public void Init(GameConfig gameConfig, BulletsManager bulletsManager, ShipData shipData)
         {
@@ -34,10 +41,10 @@ namespace Asteroid.Gameplay.Player
             inputManager.OnClick -= OnPressed;
             inputManager.OnDrag -= OnDrag;
             inputManager.OnRelease -= OnRelease;
-            
+
             _shipController.StopShooting();
             _shipController.StopMovement();
-            
+
             DebugManager.Log(DebugCategory.Player, "stop input");
         }
 
@@ -57,13 +64,6 @@ namespace Asteroid.Gameplay.Player
         {
             _shipController.StopShooting();
             DebugManager.Log(DebugCategory.Player, "stop shooting");
-        }
-
-        private void OnDestroy()
-        {
-            StopInput();
-
-            _shipController.OnHealthBelowMinimum -= () => OnHealthBelowMinimum?.Invoke();
         }
     }
 }

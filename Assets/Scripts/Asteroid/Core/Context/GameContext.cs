@@ -10,8 +10,7 @@ namespace Asteroid.Core.Context
         public static RuntimeData RuntimeData;
 
         public static SaveManager SaveManager;
-        
-        public static LevelService LevelService;
 
+        public static LevelService LevelService;
     }
 }

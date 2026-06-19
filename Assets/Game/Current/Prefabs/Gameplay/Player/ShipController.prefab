@@ -79,6 +79,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a23fbb57fcb4e03b0181c1353646ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid.Gameplay.Player.Ship.ShipController
+  shipView: {fileID: 8986414072128169252}
   shipHealthView: {fileID: 9203623679927552857}
   shootingPoint: {fileID: 7062396606751465221}
 --- !u!50 &6091876365250263641
@@ -332,8 +333,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 116, y: 101}
-  m_SizeDelta: {x: 1088.3093, y: 247.761}
+  m_AnchoredPosition: {x: 33, y: 72}
+  m_SizeDelta: {x: 566.0817, y: 128.8724}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &9203623679927552857
 MonoBehaviour:

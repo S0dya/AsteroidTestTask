@@ -135,6 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cc8be4d088046e5abf4d3c5dcb671b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid.Gameplay.Asteroids.AsteroidView
+  spriteRenderer: {fileID: 240780187882586931}
   movingEntity: {fileID: 3173959902562904767}
 --- !u!58 &4251433974426953810
 CircleCollider2D:

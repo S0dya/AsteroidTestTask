@@ -1,4 +1,3 @@
-using Asteroid.Datas;
 using Asteroid.Datas.Level;
 using UnityEngine;
 
@@ -8,7 +7,7 @@ namespace Asteroid.Configs
     public class LevelsConfig : ScriptableObject
     {
         [SerializeField] private LevelInfo[] levelInfos;
-        
+
         public LevelInfo[] LevelInfos => levelInfos;
     }
 }

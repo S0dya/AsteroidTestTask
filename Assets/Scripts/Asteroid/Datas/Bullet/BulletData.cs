@@ -7,12 +7,13 @@ namespace Asteroid.Datas.Bullet
     public class BulletData
     {
         [SerializeField] private Sprite bulletSprite;
-        [Space]
-        [SerializeField] private BulletType bulletType;
+
+        [Space] [SerializeField] private BulletType bulletType;
+
         [SerializeField] private float speed;
-        
+
         public Sprite BulletSprite => bulletSprite;
-        
+
         public BulletType BulletType => bulletType;
         public float Speed => speed;
     }

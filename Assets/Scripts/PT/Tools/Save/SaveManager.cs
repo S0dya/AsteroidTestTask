@@ -8,11 +8,11 @@ using UnityEngine;
 
 namespace PT.Tools.Save
 {
-    public class SaveManager
+    public class SaveManager : ISaveManager
     {
         private ISaveService _saveService;
         private LevelsConfig _levelsConfig;
-
+        
         private bool _canSave;
         private bool _initialized;
 

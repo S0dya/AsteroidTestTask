@@ -6,16 +6,13 @@ namespace Asteroid.Configs
     public class LevelBackgroundsConfig : ScriptableObject
     {
         [SerializeField] private Sprite[] levelBackgrounds;
-        
+
         public Sprite[] LevelBackgrounds => levelBackgrounds;
-        
+
         public Sprite GetBackground(int index)
         {
-            if (index < 0 || index >= levelBackgrounds.Length)
-            {
-                return null;
-            }
-            
+            if (index < 0 || index >= levelBackgrounds.Length) return null;
+
             return levelBackgrounds[index];
         }
     }

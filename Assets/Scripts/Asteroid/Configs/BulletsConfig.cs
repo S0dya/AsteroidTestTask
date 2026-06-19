@@ -1,5 +1,4 @@
 using Asteroid.Datas.Bullet;
-using PT.Base.Configs;
 using UnityEngine;
 
 namespace Asteroid.Configs
@@ -8,7 +7,7 @@ namespace Asteroid.Configs
     public class BulletsConfig : ScriptableObject
     {
         [SerializeField] private BulletData[] bulletDatas;
-        
+
         public BulletData[] BulletDatas => bulletDatas;
     }
 }
