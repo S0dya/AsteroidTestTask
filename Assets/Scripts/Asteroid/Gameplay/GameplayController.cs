@@ -1,10 +1,11 @@
 using System;
-using Asteroid.Core.Context;
 using Asteroid.Core.Services.Level;
 using Asteroid.Datas.Asteroid;
+using Asteroid.Datas.Level;
 using Cysharp.Threading.Tasks;
 using PT.GameplayAdditional.UI.Windows;
 using PT.Tools.Debugging;
+using PT.Tools.Save;
 using PT.Tools.Windows;
 using UniRx;
 using UnityEngine;
@@ -23,27 +24,24 @@ namespace Asteroid.Gameplay
 
         public event Action OnGameEnded;
 
-        public void Init(ILevelService levelService, WindowsManager windowsManager)
+        public void Init(ILevelService levelService, WindowsManager windowsManager, SaveData saveData, RuntimeData runtimeData)
         {
             _levelService = levelService;
             _windowsManager = windowsManager;
 
-            var levelData = GameContext.SaveData.LevelDataList[GameContext.RuntimeData.SelectedLevelIndex];
+            var levelData = saveData.LevelDataList[runtimeData.SelectedLevelIndex];
             _goalDestroyedAsteroidsAmount = levelData.AsteroidsAmount;
 
-            DebugManager.Log(DebugCategory.Gameplay,
-                $"gameplay controller init, goal: {_goalDestroyedAsteroidsAmount}");
+            DebugManager.Log(DebugCategory.Gameplay, $"gameplay controller init, goal: {_goalDestroyedAsteroidsAmount}");
 
             Time.timeScale = 1;
         }
 
         public void OnAsteroidDestroyed(AsteroidData asteroidData)
         {
-            CurrentDestroyedAsteroids.Value =
-                Math.Min(CurrentDestroyedAsteroids.Value + 1, _goalDestroyedAsteroidsAmount);
+            CurrentDestroyedAsteroids.Value = Math.Min(CurrentDestroyedAsteroids.Value + 1, _goalDestroyedAsteroidsAmount);
 
-            DebugManager.Log(DebugCategory.Gameplay,
-                $"asteroid destroyed, progress: {CurrentDestroyedAsteroids.Value}/{_goalDestroyedAsteroidsAmount}");
+            DebugManager.Log(DebugCategory.Gameplay, $"asteroid destroyed, progress: {CurrentDestroyedAsteroids.Value}/{_goalDestroyedAsteroidsAmount}");
 
             if (CurrentDestroyedAsteroids.Value == _goalDestroyedAsteroidsAmount) Victory();
         }

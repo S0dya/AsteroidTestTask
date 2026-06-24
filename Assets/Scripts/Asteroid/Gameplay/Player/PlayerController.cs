@@ -11,25 +11,26 @@ namespace Asteroid.Gameplay.Player
 {
     public class PlayerController : MonoBehaviour
     {
-        [SerializeField] private ShipController shipPrefab;
+        [SerializeField] private ShipHealthView shipHealthViewPrefab;
         [SerializeField] private InputManager inputManager;
 
+        public event Action OnDead;
+        
         private ShipController _shipController;
+        private Camera _cam;
 
-        private void OnDestroy()
+        private void Awake()
         {
-            StopInput();
-
-            _shipController.OnHealthBelowMinimum -= () => OnHealthBelowMinimum?.Invoke();
+            _cam = Camera.main;
         }
-
-        public event Action OnHealthBelowMinimum;
-
+        
         public void Init(GameConfig gameConfig, BulletsManager bulletsManager, ShipData shipData)
         {
-            _shipController = Instantiate(shipPrefab, transform);
-            _shipController.Init(shipData, gameConfig, bulletsManager);
-            _shipController.OnHealthBelowMinimum += () => OnHealthBelowMinimum?.Invoke();
+            var shipView = Instantiate(shipData.ShipPrefab, transform);
+            var shipHealthView = Instantiate(shipHealthViewPrefab, transform);
+            _shipController = new ShipController(shipData, gameConfig, bulletsManager, shipView, shipHealthView);
+            
+            _shipController.OnDead += OnShipDead;
 
             inputManager.OnClick += OnPressed;
             inputManager.OnDrag += OnDrag;
@@ -51,19 +52,29 @@ namespace Asteroid.Gameplay.Player
         private void OnPressed(Vector2 pos)
         {
             _shipController.StartShooting();
-            _shipController.MoveTo(pos);
+            _shipController.MoveTo(_cam.ScreenToWorldPoint(pos));
             DebugManager.Log(DebugCategory.Player, "start shooting");
         }
 
         private void OnDrag(Vector2 pos)
         {
-            _shipController.MoveTo(pos);
+            _shipController.MoveTo(_cam.ScreenToWorldPoint(pos));
         }
 
         private void OnRelease(Vector2 pos)
         {
             _shipController.StopShooting();
             DebugManager.Log(DebugCategory.Player, "stop shooting");
+        }
+        
+        private void OnShipDead() => OnDead?.Invoke();
+        
+        private void OnDestroy()
+        {
+            StopInput();
+
+            _shipController.OnDead -= OnShipDead;
+            _shipController?.Dispose();
         }
     }
 }

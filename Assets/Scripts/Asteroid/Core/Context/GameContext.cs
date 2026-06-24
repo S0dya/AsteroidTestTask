@@ -1,16 +1,26 @@
-using Asteroid.Core.Services.Level;
-using Asteroid.Datas.Level;
-using PT.Tools.Save;
+using Asteroid.Core.Container;
+using UnityEngine;
 
 namespace Asteroid.Core.Context
 {
-    public static class GameContext
+    public class GameContext : MonoBehaviour
     {
-        public static SaveData SaveData;
-        public static RuntimeData RuntimeData;
+        public static GameContext Instance { get; private set; }
 
-        public static SaveManager SaveManager;
+        public DIContainer Container { get; private set; }
+        
+        private void Awake()
+        {
+            if (Instance != null)
+            {
+                Destroy(gameObject);
+            }
+            
+            Instance = this;
+            
+            Container = new DIContainer();
 
-        public static LevelService LevelService;
+            DontDestroyOnLoad(gameObject);
+        }
     }
 }

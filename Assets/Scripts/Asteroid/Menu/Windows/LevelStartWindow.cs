@@ -1,7 +1,8 @@
-using Asteroid.Core.Context;
+using Asteroid.Core.Services.Level;
 using Asteroid.Datas.Level;
 using Cysharp.Threading.Tasks;
 using PT.Tools.Loading;
+using PT.Tools.Save;
 using PT.Tools.Windows;
 using TMPro;
 using UnityEngine;
@@ -22,6 +23,9 @@ namespace Asteroid.Menu.Windows
         private int _levelIndex;
 
         private WindowsManager _windowsManager;
+        private RuntimeData _runtimeData;
+        private SaveData _saveData;
+        private ILevelService _levelService;
 
         private void Awake()
         {
@@ -30,16 +34,19 @@ namespace Asteroid.Menu.Windows
             foreach (var button in closeButtons) button.onClick.AddListener(OnCloseButtonPressed);
         }
 
-        public void Init(WindowsManager windowsManager)
+        public void Init(WindowsManager windowsManager, RuntimeData runtimeData, SaveData saveData, ILevelService levelService)
         {
             _windowsManager = windowsManager;
+            _runtimeData = runtimeData;
+            _saveData = saveData;
+            _levelService = levelService;
         }
 
         protected override async UniTask OnOpen()
         {
             if (Payload is LevelData levelData)
             {
-                _levelIndex = GameContext.SaveData.LevelDataList.IndexOf(levelData);
+                _levelIndex = _saveData.LevelDataList.IndexOf(levelData);
                 SetData(levelData);
             }
         }
@@ -62,8 +69,8 @@ namespace Asteroid.Menu.Windows
 
         private void OnPlayButtonPressed()
         {
-            GameContext.RuntimeData.SelectedLevelIndex = _levelIndex;
-            GameContext.LevelService.GetStartLevel(_levelIndex);
+            _runtimeData.SelectedLevelIndex = _levelIndex;
+            _levelService.GetStartLevel(_levelIndex);
 
             SceneManager.LoadSceneAsync((int)SceneNameEnum.Game);
         }

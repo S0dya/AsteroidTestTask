@@ -30,6 +30,8 @@ namespace Asteroid.Gameplay.Asteroids
                 OnReleaseAsteroid,
                 OnDestroyAsteroid,
                 defaultCapacity: amount);
+
+            Prewarm(amount);
         }
 
         private AsteroidController CreateAsteroid()
@@ -37,7 +39,7 @@ namespace Asteroid.Gameplay.Asteroids
             var asteroidController = Instantiate(asteroidPrefab, parent);
 
             asteroidController.Init(ReturnAsteroid);
-            asteroidController.OnDestroyedFromDamage += OnAsteroidDestroyed;
+            asteroidController.OnDestroyedFromDamage += HandleAsteroidDestroyed;
             asteroidController.SetData(_asteroidData);
 
             return asteroidController;
@@ -56,7 +58,7 @@ namespace Asteroid.Gameplay.Asteroids
 
         private void OnDestroyAsteroid(AsteroidController asteroidController)
         {
-            asteroidController.OnDestroyedFromDamage -= OnAsteroidDestroyed;
+            asteroidController.OnDestroyedFromDamage -= HandleAsteroidDestroyed;
         }
 
         public AsteroidController SpawnAsteroid()
@@ -67,6 +69,24 @@ namespace Asteroid.Gameplay.Asteroids
         private void ReturnAsteroid(AsteroidController asteroidController)
         {
             if (asteroidController.gameObject.activeSelf) _asteroidsPool.Release(asteroidController);
+        }
+
+        private void Prewarm(int amount)
+        {
+            var prewarmList = new System.Collections.Generic.List<AsteroidController>(amount);
+            for (int i = 0; i < amount; i++)
+            {
+                prewarmList.Add(_asteroidsPool.Get());
+            }
+            foreach (var asteroid in prewarmList)
+            {
+                _asteroidsPool.Release(asteroid);
+            }
+        }
+        
+        private void HandleAsteroidDestroyed(AsteroidData asteroidData)
+        {
+            OnAsteroidDestroyed?.Invoke(asteroidData);
         }
     }
 }

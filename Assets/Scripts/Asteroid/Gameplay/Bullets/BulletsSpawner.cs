@@ -22,6 +22,8 @@ namespace Asteroid.Gameplay.Bullets
                 OnGetBullet,
                 OnReleaseBullet,
                 defaultCapacity: amount);
+
+            Prewarm(amount);
         }
 
         private BulletController CreateBullet()
@@ -52,6 +54,19 @@ namespace Asteroid.Gameplay.Bullets
         private void ReturnBullet(BulletController bulletController)
         {
             if (bulletController.gameObject.activeSelf) _bulletsPool.Release(bulletController);
+        }
+
+        private void Prewarm(int amount)
+        {
+            var prewarmList = new System.Collections.Generic.List<BulletController>(amount);
+            for (int i = 0; i < amount; i++)
+            {
+                prewarmList.Add(_bulletsPool.Get());
+            }
+            foreach (var bullet in prewarmList)
+            {
+                _bulletsPool.Release(bullet);
+            }
         }
     }
 }

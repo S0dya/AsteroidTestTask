@@ -13,9 +13,11 @@ namespace Asteroid.Gameplay.Asteroids
     {
         [SerializeField] private AsteroidView view;
         [SerializeField] private MovingEntity movingEntity;
+        [Space] 
+        [SerializeField] private TargetTrigger shipDamagerTrigger;
 
-        [Space] [SerializeField] private TargetTrigger shipDamagerTrigger;
-
+        public event Action<AsteroidData> OnDestroyedFromDamage;
+        
         private readonly AsteroidModel _model = new();
 
         private AsteroidData _asteroidData;
@@ -54,8 +56,6 @@ namespace Asteroid.Gameplay.Asteroids
             _model.SetDestroyed();
             _returnToPoolAction?.Invoke(this);
         }
-
-        public event Action<AsteroidData> OnDestroyedFromDamage;
 
         public void Init(Action<AsteroidController> returnToPoolAction)
         {

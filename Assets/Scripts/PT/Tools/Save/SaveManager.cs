@@ -16,10 +16,13 @@ namespace PT.Tools.Save
         private bool _canSave;
         private bool _initialized;
 
+        public SaveData SaveData { get; private set; }
+
         public void Init(ISaveService saveService, LevelsConfig levelsConfig)
         {
             _saveService = saveService;
             _levelsConfig = levelsConfig;
+            SaveData = new();
 
             Load();
 
@@ -35,7 +38,7 @@ namespace PT.Tools.Save
                 return;
             }
 
-            _saveService.Save(GameContext.SaveData);
+            _saveService.Save(SaveData);
         }
 
         public void Load()
@@ -46,7 +49,7 @@ namespace PT.Tools.Save
             {
                 saveData = CreateDefaultSave();
 
-                GameContext.SaveData = saveData;
+                SaveData = saveData;
 
                 _saveService.Save(saveData);
 
@@ -54,7 +57,7 @@ namespace PT.Tools.Save
             }
             else
             {
-                GameContext.SaveData = saveData;
+                SaveData = saveData;
             }
 
             _canSave = true;

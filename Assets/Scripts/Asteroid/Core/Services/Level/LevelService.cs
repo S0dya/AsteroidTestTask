@@ -1,5 +1,4 @@
 using Asteroid.Configs;
-using Asteroid.Core.Context;
 using Asteroid.Datas.Level;
 using PT.Tools.Debugging;
 using PT.Tools.Save;
@@ -11,11 +10,15 @@ namespace Asteroid.Core.Services.Level
         private readonly LevelGenerationService _levelGenerationService = new();
         private LevelsConfig _levelsConfig;
         private ISaveManager _saveManager;
+        private SaveData _saveData;
+        private RuntimeData _runtimeData;
 
-        public void Init(ISaveManager saveManager, LevelsConfig levelsConfig)
+        public void Init(ISaveManager saveManager, LevelsConfig levelsConfig, SaveData saveData, RuntimeData runtimeData)
         {
             _saveManager = saveManager;
             _levelsConfig = levelsConfig;
+            _saveData = saveData;
+            _runtimeData = runtimeData;
         }
 
         public LevelData GetStartLevel(int levelIndex)
@@ -24,7 +27,7 @@ namespace Asteroid.Core.Services.Level
 
             if (levelData.Status == LevelStatus.Locked) return null;
 
-            GameContext.RuntimeData.SelectedLevelIndex = levelIndex;
+            _runtimeData.SelectedLevelIndex = levelIndex;
 
             if (!levelData.IsGenerated || levelData.Status == LevelStatus.Completed)
             {
@@ -40,8 +43,8 @@ namespace Asteroid.Core.Services.Level
 
         public void CompleteCurrentLevel()
         {
-            var list = GameContext.SaveData.LevelDataList;
-            var currentIndex = GameContext.RuntimeData.SelectedLevelIndex;
+            var list = _saveData.LevelDataList;
+            var currentIndex = _runtimeData.SelectedLevelIndex;
 
             if (list[currentIndex].Status == LevelStatus.Completed) return;
 
@@ -54,7 +57,7 @@ namespace Asteroid.Core.Services.Level
                 list[currentIndex].Status = LevelStatus.Unlocked;
             }
 
-            DebugManager.Log(DebugCategory.Level, $"level {GameContext.RuntimeData.SelectedLevelIndex} completed");
+            DebugManager.Log(DebugCategory.Level, $"level {_runtimeData.SelectedLevelIndex} completed");
             _saveManager.Save();
         }
 
@@ -72,7 +75,7 @@ namespace Asteroid.Core.Services.Level
 
         private LevelData GetLevelData(int levelIndex)
         {
-            return GameContext.SaveData.LevelDataList[levelIndex];
+            return _saveData.LevelDataList[levelIndex];
         }
     }
 }

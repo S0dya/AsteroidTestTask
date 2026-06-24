@@ -1,5 +1,7 @@
 using Asteroid.Configs;
 using Asteroid.Core.Context;
+using Asteroid.Core.Services.Level;
+using Asteroid.Datas.Level;
 using Asteroid.Gameplay;
 using Asteroid.Gameplay.Asteroids;
 using Asteroid.Gameplay.Bullets;
@@ -8,6 +10,7 @@ using Asteroid.Gameplay.Player;
 using Asteroid.Gameplay.UI;
 using PT.GameplayAdditional.UI.Windows;
 using PT.Tools.Debugging;
+using PT.Tools.Save;
 using PT.Tools.Windows;
 using UniRx;
 using UnityEngine;
@@ -46,10 +49,15 @@ namespace Asteroid.Core.Bootstrap
         {
             DebugManager.Log(DebugCategory.Bootstrap, "gameplay bootstrapper awake");
 
-            var levelData = GameContext.SaveData.LevelDataList[GameContext.RuntimeData.SelectedLevelIndex];
-            var levelService = GameContext.LevelService;
+            var container = GameContext.Instance.Container;
+            var saveManager = container.Resolve<ISaveManager>();
+            var runtimeData = container.Resolve<RuntimeData>();
+            var levelService = container.Resolve<ILevelService>();
+            
+            var saveData = saveManager.SaveData;
+            var levelData = saveData.LevelDataList[runtimeData.SelectedLevelIndex];
 
-            DebugManager.Log(DebugCategory.Bootstrap, $"init level {GameContext.RuntimeData.SelectedLevelIndex}");
+            DebugManager.Log(DebugCategory.Bootstrap, $"init level {runtimeData.SelectedLevelIndex}");
 
             _gameplayController = new GameplayController();
             _levelManager = Instantiate(levelManagerPrefab, gameplayRoot);
@@ -58,20 +66,20 @@ namespace Asteroid.Core.Bootstrap
             _playerController = Instantiate(playerControllerPrefab, gameplayRoot);
             _playerProgressView = Instantiate(playerProgressViewPrefab, gameplayRoot);
 
-            _gameplayController.Init(levelService, windowsManager);
+            _gameplayController.Init(levelService, windowsManager, saveData, runtimeData);
             _levelManager.Init(levelData, levelBackgroundsConfig);
 
             _asteroidsManager.Init(gameConfig, asteroidsConfig.AsteroidDatas);
             _bulletsManager.Init(gameConfig, bulletsConfig.BulletDatas);
 
-            _playerController.Init(gameConfig, _bulletsManager, shipsConfig.ShipDatas[GameContext.RuntimeData.SelectedShipIndex]);
+            _playerController.Init(gameConfig, _bulletsManager, shipsConfig.ShipDatas[runtimeData.SelectedShipIndex]);
 
             _playerProgressView.Init(levelData.AsteroidsAmount);
 
             pauseWindow.Init(windowsManager);
 
             _asteroidsManager.OnAsteroidDestroyed += _gameplayController.OnAsteroidDestroyed;
-            _playerController.OnHealthBelowMinimum += _gameplayController.OnPlayerLostAllHealth;
+            _playerController.OnDead += _gameplayController.OnPlayerLostAllHealth;
             _gameplayController.OnGameEnded += _asteroidsManager.StopSpawning;
             _gameplayController.OnGameEnded += _playerController.StopInput;
 
@@ -85,7 +93,7 @@ namespace Asteroid.Core.Bootstrap
         private void OnDestroy()
         {
             _asteroidsManager.OnAsteroidDestroyed -= _gameplayController.OnAsteroidDestroyed;
-            _playerController.OnHealthBelowMinimum -= _gameplayController.OnPlayerLostAllHealth;
+            _playerController.OnDead -= _gameplayController.OnPlayerLostAllHealth;
             _gameplayController.OnGameEnded -= _asteroidsManager.StopSpawning;
             _gameplayController.OnGameEnded -= _playerController.StopInput;
         }

@@ -1,9 +1,10 @@
 using Asteroid.Configs;
-using Asteroid.Core.Context;
+using Asteroid.Datas.Level;
 using Asteroid.Menu.Windows;
 using Cysharp.Threading.Tasks;
 using PT.Tools.Debugging;
 using PT.Tools.Helper;
+using PT.Tools.Save;
 using PT.Tools.Windows;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace Asteroid.Menu.Map
     {
         [SerializeField] private MapLevelView[] levelViews;
         private LevelsConfig _levelsConfig;
+        private SaveData _saveData;
 
         private WindowsManager _windowsManager;
 
@@ -23,10 +25,11 @@ namespace Asteroid.Menu.Map
                     levelViews[i].OnPressed -= OnLevelPressed;
         }
 
-        public void Init(WindowsManager windowsManager, LevelsConfig levelsConfig)
+        public void Init(WindowsManager windowsManager, LevelsConfig levelsConfig, SaveData saveData)
         {
             _windowsManager = windowsManager;
             _levelsConfig = levelsConfig;
+            _saveData = saveData;
 
             InitMapViews();
             DebugManager.Log(DebugCategory.Level, "map controller init");
@@ -48,7 +51,7 @@ namespace Asteroid.Menu.Map
 
                     DebugManager.Log(DebugCategory.Level, $"view {i} set active");
 
-                    levelViews[i].SetData(GameContext.SaveData.LevelDataList[i], i);
+                    levelViews[i].SetData(_saveData.LevelDataList[i], i);
 
                     DebugManager.Log(DebugCategory.Level, $"view {i} set data");
 

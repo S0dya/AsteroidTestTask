@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ShipsConfig
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid.Configs.ShipsConfig
   shipDatas:
-  - shipSprite: {fileID: 21300000, guid: 8f398264896fadc449c775a233d1594b, type: 3}
+  - shipPrefab: {fileID: 7328478534066230073, guid: c0333f1a87ab7434e91a71f5c81a2492, type: 3}
     shootSpeed: 2
     reloadSpeed: 0.1
+    movementSpeed: 20
     bulletType: 0

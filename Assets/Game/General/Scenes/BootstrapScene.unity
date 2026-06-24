@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 1196527348}
   - component: {fileID: 1196527349}
   - component: {fileID: 1196527350}
+  - component: {fileID: 1196527351}
   m_Layer: 0
   m_Name: Boostrapper
   m_TagString: Untagged
@@ -178,6 +179,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d52d9efe9bd4c6f9acbab1998ddaf71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PT.Tools.Save.SaveLifecycle
+--- !u!114 &1196527351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1196527347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b21bec5d9af49878293d40ae8c800f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Asteroid.Core.Context.GameContext
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -45,7 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d2e48274c554860b13e79591b830c0c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Asteroid.Gameplay.Player.PlayerController
-  shipPrefab: {fileID: 133113039549154513, guid: d9f97ee3504d7b14e91fbcfbda4d9174, type: 3}
+  shipPrefab: {fileID: 7328478534066230073, guid: c0333f1a87ab7434e91a71f5c81a2492, type: 3}
+  shipHealthViewPrefab: {fileID: 6120541110973724400, guid: 261d61e1ae637974eafa2d0709f5d9eb, type: 3}
   inputManager: {fileID: 1799621022018484375}
 --- !u!1 &4189350152992783452
 GameObject:

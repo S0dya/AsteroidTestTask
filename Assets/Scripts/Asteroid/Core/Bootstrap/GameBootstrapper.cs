@@ -1,4 +1,5 @@
 using Asteroid.Configs;
+using Asteroid.Core.Container;
 using Asteroid.Core.Context;
 using Asteroid.Core.Services.Level;
 using Asteroid.Datas.Level;
@@ -20,17 +21,22 @@ namespace Asteroid.Core.Bootstrap
         {
             DebugManager.Log(DebugCategory.Bootstrap, "game bootstrapper start");
 
+            var container = GameContext.Instance.Container;
+            
+            container.Register(new RuntimeData());
+            
             ISaveService saveService = new JsonSaveService();
-            var saveManager = new SaveManager();
+            ISaveManager saveManager = new SaveManager();
+            ILevelService levelService = new LevelService();
+            
+            container.Register(saveManager);
+            container.Register(new SaveData());
+            container.Register(levelService);
+            
             saveManager.Init(saveService, levelsConfig);
-
-            var levelService = new LevelService();
-            levelService.Init(saveManager, levelsConfig);
-
-            GameContext.RuntimeData = new RuntimeData();
-            GameContext.SaveManager = saveManager;
-            GameContext.LevelService = levelService;
-
+            levelService.Init(saveManager, levelsConfig, 
+                saveManager.SaveData, container.Resolve<RuntimeData>());
+            
             DebugManager.Log(DebugCategory.Bootstrap, "loading menu scene");
             SceneManager.LoadSceneAsync((int)SceneNameEnum.Menu);
 
