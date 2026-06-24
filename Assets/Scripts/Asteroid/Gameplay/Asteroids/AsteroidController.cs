@@ -32,11 +32,6 @@ namespace Asteroid.Gameplay.Asteroids
             _model.Reset();
         }
 
-        private void OnDestroy()
-        {
-            shipDamagerTrigger.OnTriggered -= ShipTriggered;
-        }
-
         public void TakeDamage(int damageAmount)
         {
             if (_isDestroyed) return;
@@ -86,6 +81,11 @@ namespace Asteroid.Gameplay.Asteroids
             }
 
             damageable.TakeDamage(1);
+        }
+
+        private void OnDestroy()
+        {
+            shipDamagerTrigger.OnTriggered -= ShipTriggered;
         }
     }
 }

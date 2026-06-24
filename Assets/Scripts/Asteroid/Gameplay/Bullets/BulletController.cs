@@ -13,18 +13,14 @@ namespace Asteroid.Gameplay.Bullets
         [SerializeField] private BulletView view;
         [SerializeField] private TargetTrigger damageableTargetTrigger;
         [SerializeField] private MovingEntity movingEntity;
-        private bool _isDestroyed;
-
+        
         private Action<BulletController> _returnToPoolAction;
+        
+        private bool _isDestroyed;
 
         private void OnEnable()
         {
             _isDestroyed = false;
-        }
-
-        private void OnDestroy()
-        {
-            damageableTargetTrigger.OnTriggered -= OnTriggeredDamageableTarget;
         }
 
         public void ReturnToPool()
@@ -64,6 +60,11 @@ namespace Asteroid.Gameplay.Bullets
             view.PlayHitEffect();
 
             ReturnToPool();
+        }
+
+        private void OnDestroy()
+        {
+            damageableTargetTrigger.OnTriggered -= OnTriggeredDamageableTarget;
         }
     }
 }

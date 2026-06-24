@@ -12,6 +12,8 @@ namespace Asteroid.Menu.Map
         [SerializeField] private TextMeshProUGUI levelNumberText;
         [SerializeField] private GameObject lockIcon;
 
+        public event Action<MapLevelView> OnPressed;
+        
         public LevelData LevelData { get; private set; }
 
         public int LevelIndex { get; private set; }
@@ -20,14 +22,7 @@ namespace Asteroid.Menu.Map
         {
             selectButton.onClick.AddListener(() => OnPressed?.Invoke(this));
         }
-
-        private void OnDestroy()
-        {
-            selectButton.onClick.RemoveAllListeners();
-        }
-
-        public event Action<MapLevelView> OnPressed;
-
+        
         public void SetData(LevelData levelData, int levelIndex)
         {
             LevelData = levelData;
@@ -36,6 +31,11 @@ namespace Asteroid.Menu.Map
             levelNumberText.text = (levelIndex + 1).ToString();
             lockIcon.SetActive(levelData.Status == LevelStatus.Locked);
             selectButton.interactable = levelData.Status != LevelStatus.Locked;
+        }
+
+        private void OnDestroy()
+        {
+            selectButton.onClick.RemoveAllListeners();
         }
     }
 }

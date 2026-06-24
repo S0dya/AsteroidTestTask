@@ -12,8 +12,8 @@ namespace Asteroid.Gameplay.Bullets
     {
         [SerializeField] private BulletsSpawner bulletsSpawner;
         [SerializeField] private Transform bulletsSpawnerParent;
-
-        [Space] [SerializeField] private TargetTrigger returnToPoolTrigger;
+        [Space] 
+        [SerializeField] private TargetTrigger returnToPoolTrigger;
 
         private Dictionary<BulletType, BulletsSpawner> _currentSpawners;
 
@@ -22,11 +22,6 @@ namespace Asteroid.Gameplay.Bullets
         private void Awake()
         {
             returnToPoolTrigger.OnTriggered += ReturnToPool;
-        }
-
-        private void OnDestroy()
-        {
-            returnToPoolTrigger.OnTriggered -= ReturnToPool;
         }
 
         public void Init(GameConfig gameConfig, BulletData[] bulletsData)
@@ -69,6 +64,11 @@ namespace Asteroid.Gameplay.Bullets
             var poolReturnable = info.GameObject.GetComponent<IPoolReturnable>();
 
             poolReturnable.ReturnToPool();
+        }
+
+        private void OnDestroy()
+        {
+            returnToPoolTrigger.OnTriggered -= ReturnToPool;
         }
     }
 }

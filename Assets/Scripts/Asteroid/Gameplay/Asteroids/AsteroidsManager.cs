@@ -18,13 +18,14 @@ namespace Asteroid.Gameplay.Asteroids
     {
         [SerializeField] private AsteroidsSpawner asteroidsSpawner;
         [SerializeField] private Transform asteroidsSpawnerParent;
-
-        [Space] [SerializeField] private Transform spawnPointLeft;
-
+        [Space] 
+        [SerializeField] private Transform spawnPointLeft;
         [SerializeField] private Transform spawnPointRight;
+        [Space] 
+        [SerializeField] private TargetTrigger returnToPoolTrigger;
 
-        [Space] [SerializeField] private TargetTrigger returnToPoolTrigger;
-
+        public event Action<AsteroidData> OnAsteroidDestroyed;
+        
         private readonly Dictionary<AsteroidType, AsteroidsSpawner> _currentSpawners = new();
 
         private GameConfig _gameConfig;
@@ -36,14 +37,6 @@ namespace Asteroid.Gameplay.Asteroids
         {
             returnToPoolTrigger.OnTriggered += ReturnToPool;
         }
-
-        private void OnDestroy()
-        {
-            StopSpawning();
-            returnToPoolTrigger.OnTriggered -= ReturnToPool;
-        }
-
-        public event Action<AsteroidData> OnAsteroidDestroyed;
 
         public void Init(GameConfig gameConfig, AsteroidData[] asteroidsDatas)
         {
@@ -128,6 +121,12 @@ namespace Asteroid.Gameplay.Asteroids
             var poolReturnable = info.GameObject.GetComponent<IPoolReturnable>();
 
             poolReturnable.ReturnToPool();
+        }
+
+        private void OnDestroy()
+        {
+            StopSpawning();
+            returnToPoolTrigger.OnTriggered -= ReturnToPool;
         }
     }
 }

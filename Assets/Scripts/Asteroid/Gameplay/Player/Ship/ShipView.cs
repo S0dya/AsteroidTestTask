@@ -1,8 +1,5 @@
-using System;
 using System.Collections;
 using Asteroid.Datas.Player;
-using Asteroid.Gameplay.Interfaces;
-using PT.GameplayAdditional.Models;
 using UnityEngine;
 
 namespace Asteroid.Gameplay.Player.Ship

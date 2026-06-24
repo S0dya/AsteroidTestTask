@@ -18,13 +18,6 @@ namespace Asteroid.Menu.Map
 
         private WindowsManager _windowsManager;
 
-        private void OnDestroy()
-        {
-            for (var i = 0; i < levelViews.Length; i++)
-                if (i < _levelsConfig.LevelInfos.Length)
-                    levelViews[i].OnPressed -= OnLevelPressed;
-        }
-
         public void Init(WindowsManager windowsManager, LevelsConfig levelsConfig, SaveData saveData)
         {
             _windowsManager = windowsManager;
@@ -72,6 +65,13 @@ namespace Asteroid.Menu.Map
         {
             DebugManager.Log(DebugCategory.Level, $"level selected: {levelView.LevelIndex}");
             _windowsManager.Open<LevelStartWindow>(levelView.LevelData).Forget();
+        }
+        
+        private void OnDestroy()
+        {
+            for (var i = 0; i < levelViews.Length; i++)
+                if (i < _levelsConfig.LevelInfos.Length)
+                    levelViews[i].OnPressed -= OnLevelPressed;
         }
     }
 }
